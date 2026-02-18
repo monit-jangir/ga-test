@@ -1,9 +1,11 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collegedunia GA4 Test</title>
+    <link rel="stylesheet" href="style.css">
 
     <!-- GA4 tag -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKCDWB6V83"></script>
@@ -16,15 +18,81 @@
 </head>
 
 <body>
-    <h1>GA4 Test Page</h1>
-    <button id="apply">Apply Now</button>
+    <div class="container">
+        <h1>GA4 Test Page</h1>
+        <p>Explore our interactive test page.</p>
+
+        <button id="apply" class="btn">Apply Now</button>
+
+        <form id="contactForm" class="contact-form">
+            <h3>Get in Touch</h3>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="How can we help you?" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="margin-top: 1rem;">Send Message</button>
+        </form>
+
+        <div id="successMessage" class="success-message">
+            <strong>Success!</strong> Your message has been sent successfully.
+        </div>
+    </div>
 
     <script>
-        document.getElementById("apply").addEventListener("click", () => {
+        // Interactive Apply Button
+        const applyBtn = document.getElementById("apply");
+        applyBtn.addEventListener("click", () => {
+            // Visual feedback
+            applyBtn.textContent = "Applied!";
+            applyBtn.style.backgroundColor = "#059669"; // Green color
+
             gtag("event", "apply_click", {
                 page_path: location.pathname,
                 cta_text: "Apply Now"
             });
+
+            setTimeout(() => {
+                applyBtn.textContent = "Apply Now";
+                applyBtn.style.backgroundColor = ""; // Reset
+            }, 2000);
+        });
+
+        // Form Handling
+        const form = document.getElementById("contactForm");
+        const successMsg = document.getElementById("successMessage");
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+
+            submitBtn.textContent = "Sending...";
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = "0.7";
+
+            // Simulate network request
+            setTimeout(() => {
+                form.style.display = "none";
+                successMsg.style.display = "block";
+
+                // Track form submission
+                gtag("event", "generated_lead", {
+                    page_path: location.pathname,
+                    form_name: "contact_form"
+                });
+            }, 1500);
         });
     </script>
 </body>
