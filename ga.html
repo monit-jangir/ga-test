@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Collegedunia GA4 Test</title>
+
+    <!-- GA4 tag -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKCDWB6V83"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-YKCDWB6V83');
+    </script>
+</head>
+
+<body>
+    <h1>GA4 Test Page</h1>
+    <button id="apply">Apply Now</button>
+
+    <script>
+        document.getElementById("apply").addEventListener("click", () => {
+            gtag("event", "apply_click", {
+                page_path: location.pathname,
+                cta_text: "Apply Now"
+            });
+        });
+    </script>
+</body>
+
+</html>
